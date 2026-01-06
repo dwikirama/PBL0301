@@ -18,7 +18,7 @@
   <div class="container-fluid">
         <div class="row">
             <div class="col-md-12">
-                <h1>Monolith | Car Project</h1>
+                <h1>{{appType}} | Car Project</h1>
                 <h3>Demo:
                         <a href="{{url_for('createcar')}}">Create</a>
                         /
@@ -32,12 +32,44 @@
                 </h3> 
             </div>
         </div>
+        <br>
         <div class="row">
             <div class="col-md-12">
                 <h4>Search Car Data</h4>
-                <p>Silahkan diteruskan ... </p>
+                <form method="POST" action="{{ url_for('searchcar')}}">
+                    <div class="form-group">
+                        <label for="Keyword">Kata Kunci (Name / Brand / Model)</label>
+                        <input type="text" class="form-control" id="keyword" name="keyword" value="{{keyword}}">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Search</button>
+                </form>
+
+                {% if results %}
+                <hr>
+                <h5>Hasil Pencarian:</h5>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Brand</th>
+                            <th>Model</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in results %}
+                        <tr>
+                            <td>{{ row.carname }}</td>
+                            <td>{{ row.carbrand }}</td>
+                            <td>{{ row.carmodel }}</td>
+                            <td>{{ row.carprice }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
             </div>
-            
         </div>
   </div>
     <script src="../static/js/bootstrap.min.js"></script>

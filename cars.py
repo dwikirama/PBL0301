@@ -41,10 +41,9 @@ def createcarsave():
         "name" : fName,
         "brand" : fBrand,
         "model" : fModel,
-        "price" : fPrice 
+        "price" : fPrice
     }
 
-    #simpan di DB
     car_simpan = TBCars.create(
         carname = fName,
         carbrand = fBrand,
@@ -58,9 +57,26 @@ def readcar():
     rows = TBCars.select()
     return render_template('readcar.html', rows=rows, appType=appType)
 
-@app.route('/updatecar')
+@app.route('/updatecar', methods=['GET', 'POST'])
 def updatecar():
-    return render_template('updatecar.html', appType=appType)
+    if request.method == 'POST':
+        oldName = request.form['oldName']
+        fName = request.form['carName']
+        fBrand = request.form['carBrand']
+        fModel = request.form['carModel']
+        fPrice = request.form['carPrice']
+
+        query = TBCars.update(
+            carname=fName,
+            carbrand=fBrand,
+            carmodel=fModel,
+            carprice=fPrice
+        ).where(TBCars.carname == oldName)
+        query.execute()
+        return redirect(url_for('readcar'))
+    else:
+        rows = TBCars.select()
+        return render_template('updatecar.html', rows=rows, appType=appType)
 
 @app.route('/deletecar')
 def deletecar():
@@ -73,9 +89,18 @@ def deletecarsave():
     car_delete.execute()
     return redirect(url_for('readcar'))
 
-@app.route('/searchcar')
+@app.route('/searchcar', methods=['GET', 'POST'])
 def searchcar():
-    return render_template('searchcar.html', appType=appType)
+    keyword = ""
+    results = []
+    if request.method == 'POST':
+        keyword = request.form['keyword']
+        results = TBCars.select().where(
+            (TBCars.carname.contains(keyword)) |
+            (TBCars.carbrand.contains(keyword)) |
+            (TBCars.carmodel.contains(keyword))
+        )
+    return render_template('searchcar.html', results=results, keyword=keyword, appType=appType)
 
 @app.route('/help')
 def help():

@@ -1,5 +1,5 @@
 {% include 'header.html' %}
-  <body>
+<body>
   <div class="container-fluid">
         <div class="row">
             <div class="col-md-12">
@@ -17,13 +17,63 @@
                 </h3> 
             </div>
         </div>
+        <br>
         <div class="row">
             <div class="col-md-12">
                 <h4>Update Car Data</h4>
-                <p>Silahkan diteruskan ... </p>
+                <form role="form" action="{{ url_for('updatecar')}}" method="POST">
+                    <div class="form-group">
+                        <label for="oldName">Name (yang mau diupdate)</label>
+                        <input type="text" class="form-control" id="oldName" name="oldName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carName">Name (baru)</label>
+                        <input type="text" class="form-control" id="carName" name="carName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carBrand">Brand (baru)</label>
+                        <input type="text" class="form-control" id="carBrand" name="carBrand">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carModel">Model (baru)</label>
+                        <input type="text" class="form-control" id="carModel" name="carModel">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carPrice">Price (baru)</label>
+                        <input type="text" name="carPrice" class="form-control" id="carPrice" name="carPrice">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </form>
+
+                <hr>
+                <h5>Data Mobil Saat Ini:</h5>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Brand</th>
+                            <th>Model</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                        <tr>
+                            <td>{{ row.carname }}</td>
+                            <td>{{ row.carbrand }}</td>
+                            <td>{{ row.carmodel }}</td>
+                            <td>{{ row.carprice }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
-            
         </div>
   </div>
-  </body>
+</body>
 {% include 'footer.html' %}
